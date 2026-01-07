@@ -1,70 +1,74 @@
-# Getting Started with Create React App
+ # CV Builder (Frontend)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+ A React-based CV / resume builder frontend.
 
-## Available Scripts
+ ## Overview
 
-In the project directory, you can run:
+ This repository contains the frontend for a CV Builder application. It provides user authentication, a multi-step editor to enter personal details, education, experience, projects, skills, social profiles, live preview templates, PDF export, and payment integration for premium features.
 
-### `npm start`
+ ## Key Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+ - User authentication (register, login, OAuth)
+ - Multi-step editor with autosave and preview
+ - Multiple CV templates (Classic, Modern, Professional)
+ - Export CV as PDF
+- Dashboard showing saved CVs (infinite scroll for large lists)
+- Profile picture upload and management
+ - React Router
+ - Axios
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+ ## Project Structure (important files)
 
-### `npm test`
+ - [src/App.js](src/App.js) — App entry and layout
+ - [src/index.js](src/index.js) — React bootstrap
+ - [src/routes/AppRoutes.js](src/routes/AppRoutes.js) — Route definitions
+ - [src/app/store.js](src/app/store.js) — Redux store
+ - [src/api/axiosInstance.js](src/api/axiosInstance.js) — Axios instance for API calls
+ - [src/hooks/usePDF.js](src/hooks/usePDF.js) — PDF generation hook
+ - [src/features/editor/Editor.js](src/features/editor/Editor.js) — Main editor UI
+ - [src/features/editor/preview/template.js](src/features/editor/preview/template.js) — Template renderer
+ - [src/components/cv/Preview.js](src/components/cv/Preview.js) — Live CV preview
+ - [src/utils/downloadPdf.js](src/utils/downloadPdf.js) — PDF download helper
+- [src/features/auth/Profile.js](src/features/auth/Profile.js) — Profile view and photo upload
+- [src/features/dashboard/dashboardSlice.js](src/features/dashboard/dashboardSlice.js) — Dashboard list with pagination/infinite scroll
+ npm start
+ ```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+ 3. Run tests
 
-### `npm run build`
+ ```bash
+ npm test
+ ```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+ Notes:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+ - This frontend expects a backend API. Configure the API base URL in `src/api/axiosInstance.js` or via your environment variables before running.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- Relevant backend endpoints used:
+  - `GET /api/cv?page=1&limit=6` — list CVs (paged). The frontend uses `hasMore` in the response to enable infinite scroll.
+  - `POST /api/cv` — create CV (used when choosing a layout)
+  - `POST /api/payment/create-session` and `GET /payment/confirm` — payment flow
+  - `POST /api/auth/:id/avatar` — upload profile avatar (multipart/form-data)
+  - `DELETE /api/auth/:id/avatar` — remove profile avatar
 
-### `npm run eject`
+- If your backend exposes different endpoints or field names, adapt `src/features/auth/Profile.js` and `src/features/dashboard/dashboardSlice.js` accordingly.
+ ```bash
+ npm run build
+ ```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+ ## Contributing
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+ 1. Fork the repo
+ 2. Create a feature branch
+ 3. Open a pull request with a clear description
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+ ## Tests
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+ - There is at least one test in [src/tests/auth.test.js](src/tests/auth.test.js). Add tests for new features and run `npm test`.
 
-## Learn More
+ ## Files to review when debugging
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+ - Authentication logic: [src/features/auth/authSlice.js](src/features/auth/authSlice.js)
+ - Editor state: [src/features/editor/editorSlice.js](src/features/editor/editorSlice.js)
+ - Routes & protected routes: [src/components/common/PrivateRoute.js](src/components/common/PrivateRoute.js)
 
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)

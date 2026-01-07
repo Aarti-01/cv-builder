@@ -1,5 +1,5 @@
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { deleteCv, fetchMyCvs } from "./dashboardSlice";
 import { useNavigate } from "react-router-dom";
@@ -16,8 +16,35 @@ export default function Dashboard() {
   const { cvs, loading } = useSelector((state) => state.dashboard);
 
   useEffect(() => {
-    dispatch(fetchMyCvs());
+    dispatch(fetchMyCvs(1));
   }, [dispatch]);
+
+  const observerRef = useRef();
+  const page = useSelector((state) => state.dashboard.page);
+  const hasMore = useSelector((state) => state.dashboard.hasMore);
+
+  useEffect(() => {
+    const sentinel = document.getElementById("cv-sentinel");
+    if (!sentinel) return;
+
+    observerRef.current = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && !loading && hasMore) {
+          dispatch(fetchMyCvs(page + 1));
+        }
+      });
+    }, {
+      root: null,
+      rootMargin: "200px",
+      threshold: 0.1,
+    });
+
+    observerRef.current.observe(sentinel);
+
+    return () => {
+      observerRef.current && observerRef.current.disconnect();
+    };
+  }, [dispatch, loading, page, hasMore]);
 
   const layouts = [
     {
@@ -73,38 +100,45 @@ export default function Dashboard() {
         {!loading && (
           <>
             {cvs.length > 0 && (
-              <div className="row mb-5">
-                {cvs.map((cv) => (
-                  <CVCard
-                    key={cv._id}
-                    cv={cv}
+              <>
+                <div className="row mb-5">
+                  {cvs.map((cv) => (
+                    <CVCard
+                      key={cv._id}
+                      cv={cv}
 
-                    onEdit={() => {
-                      dispatch(fetchCvById(cv._id)).then(() => {
-                        navigate(`/editor/${cv._id}`);
-                      });
-                    }}
+                      onEdit={() => {
+                        dispatch(fetchCvById(cv._id)).then(() => {
+                          navigate(`/editor/${cv._id}`);
+                        });
+                      }}
 
-                    onPreview={() => {
-                      dispatch(fetchCvById(cv._id)).then(() => {
-                        navigate(`/editor/${cv._id}`);
-                      });
-                    }}
+                      onPreview={() => {
+                        dispatch(fetchCvById(cv._id)).then(() => {
+                          navigate(`/editor/${cv._id}`);
+                        });
+                      }}
 
 
-                    onDelete={() => {
-                      if (window.confirm("Are you sure you want to delete this CV?")) {
-                        dispatch(deleteCv(cv._id));
-                      }
-                    }}
+                      onDelete={() => {
+                        if (window.confirm("Are you sure you want to delete this CV?")) {
+                          dispatch(deleteCv(cv._id));
+                        }
+                      }}
 
-                    onDownload={() => {
-                      window.open(`/api/cv/${cv._id}/download`, "_blank");
-                    }}
-                  />
+                      onDownload={() => {
+                        window.open(`/api/cv/${cv._id}/download`, "_blank");
+                      }}
+                    />
 
-                ))}
-              </div>
+                  ))}
+                </div>
+
+                <div id="cv-sentinel" className="text-center my-3">
+                  {loading && <div>Loading more...</div>}
+                  {!hasMore && <div className="text-muted small">No more CVs</div>}
+                </div>
+              </>
             )}
 
             {cvs.length === 0 && (

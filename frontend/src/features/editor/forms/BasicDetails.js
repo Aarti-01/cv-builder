@@ -20,7 +20,6 @@ export default function BasicDetailsForm({ data, onChange, onNext }) {
     setErrors({});
   };
 
-  // 🔹 Joi Schema (same file)
   const schema = Joi.object({
     name: Joi.string()
       .min(3)
@@ -62,7 +61,6 @@ export default function BasicDetailsForm({ data, onChange, onNext }) {
       })
   });
 
-  // 🔹 Validate on Next
   const handleNext = () => {
     const { error } = schema.validate(data, { abortEarly: false });
 

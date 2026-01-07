@@ -34,7 +34,6 @@ export default function SkillsForm({ data, onChange, onNext }) {
     setErrors([]);
   };
 
-  // 🔹 Joi schema for ONE skill
   const skillSchema = Joi.object({
     name: Joi.string()
       .min(2)

@@ -190,7 +190,6 @@ export default function ModernTemplate({ data }) {
             </div>
         </aside>
 
-        {/* RIGHT */}
         <main className="content">
           {basicDetails.summary && (
             <section className="section">

@@ -36,7 +36,6 @@ export default function ExperienceForm({ data, onChange, onNext }) {
     setErrors([]);
   };
 
-  // 🔹 Joi schema for ONE experience
   const expSchema = Joi.object({
     company: Joi.string()
       .min(2)

@@ -31,7 +31,6 @@ export default function EducationForm({ data, onChange, onNext }) {
     setErrors([]);
   };
 
-  // 🔹 Joi schema for ONE education entry
   const eduSchema = Joi.object({
     degree: Joi.string()
       .min(2)
@@ -55,7 +54,6 @@ export default function EducationForm({ data, onChange, onNext }) {
       })
   });
 
-  // 🔹 Validate all education entries
   const handleNext = () => {
     const validationErrors = [];
 

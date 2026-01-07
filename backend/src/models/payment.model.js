@@ -8,9 +8,20 @@ const paymentSchema = new mongoose.Schema(
       required: true
     },
 
+    cvId: {
+      type: mongoose.Schema.Types.ObjectId,
+      required: true
+    },
+
     amount: {
       type: Number,
       required: true
+    },
+
+    status: {
+      type: String,
+      enum: ["PENDING", "SUCCESS", "FAILED"],
+      default: "PENDING"
     },
 
     transactionId: {
@@ -18,13 +29,9 @@ const paymentSchema = new mongoose.Schema(
       unique: true,
       sparse: true
     },
-
   },
-  {
-    timestamps: true
-  }
+  { timestamps: true }
 );
-
 const Payment = mongoose.model("Payment", paymentSchema);
 
 export default Payment;
